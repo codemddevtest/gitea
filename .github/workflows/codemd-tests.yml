@@ -1,0 +1,162 @@
+# Written by CodeMD (codemd.dev) on its own branch to run tests.
+name: CodeMD test run
+'on':
+  push:
+    branches:
+    - codemd-test-runs
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v4
+      id: codemd_setup_0
+      continue-on-error: true
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+      id: codemd_setup_1
+      continue-on-error: true
+    - name: 'CodeMD test 1/20: models/auth/oauth2_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 0
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 2/20: models/auth/oauth2_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 1
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 3/20: modules/git/push_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 2
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 4/20: modules/git/repo_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 3
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 5/20: tests/integration/api_packages_chef_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 4
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 6/20: tests/integration/api_packages_composer_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 5
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 7/20: modules/packages/conan/conanfile_parser_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 6
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 8/20: tests/integration/api_packages_helm_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 7
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 9/20: tests/integration/api_packages_pub_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 8
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 10/20: tests/integration/api_packages_pypi_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 9
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 11/20: tests/integration/api_packages_rpm_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 10
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 12/20: tests/integration/api_packages_swift_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 11
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 13/20: tests/integration/api_packages_vagrant_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 12
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 14/20: modelmigration/v29/v368_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 13
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 15/20: tests/integration/api_issue_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 14
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 16/20: routers/web/auth/oauth2_provider_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 15
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 17/20: services/pull/merge_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 16
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 18/20: services/pull/merge_queue_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 17
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 19/20: tests/integration/actions_trigger_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 18
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD test 20/20: services/repository/files/temp_repo_test.go'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 19
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure') }}
+    - name: 'CodeMD: determine test result'
+      if: always()
+      working-directory: ${{ github.workspace }}
+      run: |-
+        if [ "$CODEMD_SETUP_FAILED" = true ]; then
+          echo "CODEMD_SETUP_FAILED"
+          echo "::warning::Test setup did not complete. No tests ran."
+        else
+          bash .codemd/run-test.sh finalize
+        fi
+        echo "See the CodeMD Impacted Tests check on the source commit for the test results." >> "$GITHUB_STEP_SUMMARY"
+      env:
+        CODEMD_SETUP_FAILED: ${{ steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' }}
+    - name: 'CodeMD: keep coverage reports'
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: codemd-coverage-reports
+        path: codemd-reports
+        if-no-files-found: ignore
+        retention-days: 90

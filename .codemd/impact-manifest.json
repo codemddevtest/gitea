@@ -1,0 +1,346 @@
+{
+  "base_sha": "0e71889b2366fc709713cd22b7474ee623e33188",
+  "change_source": "compare",
+  "changed_component_count": 8,
+  "changed_components": [
+    "[root]",
+    "models",
+    "modules",
+    "options",
+    "routers",
+    "services",
+    "templates",
+    "tests"
+  ],
+  "changed_file_count": 50,
+  "changed_function_count": 36,
+  "changed_functions": [
+    "blame.RefBlame",
+    "branch.CreateNewBranchFromCommit",
+    "branch.RestoreBranchPost",
+    "chef.EnumeratePackages",
+    "chef.PackageMetadata",
+    "chef.PackageVersionMetadata",
+    "chef.import",
+    "composer.PackageMetadata",
+    "composer.ServiceIndex",
+    "composer.import",
+    "conan.import",
+    "convert.feedActionsToFeedItems",
+    "convert.releasesToFeedItems",
+    "helm.Index",
+    "helm.import",
+    "issue.ListIssues",
+    "issue.import",
+    "merge.clearUnmergedIntent",
+    "merge.pushMergeCommit",
+    "merge_queue.MergeQueuePullRequests",
+    "merge_upstream.import",
+    "oauth2_provider.handleRefreshToken",
+    "oauth2_provider.isRefreshTokenUsed",
+    "org.GetAll",
+    "org.ListMyOrgs",
+    "org.ListUserOrgs",
+    "package.ViewPackageVersion",
+    "pub.import",
+    "pypi.PackageMetadata",
+    "rpm.import",
+    "swift.DownloadManifest",
+    "swift.EnumeratePackageVersions",
+    "team.import",
+    "vagrant.EnumeratePackageVersions",
+    "vagrant.import",
+    "wiki.DeleteWikiPage"
+  ],
+  "deploy_targets": [],
+  "head_sha": "9cf23ed5696d6135289d5eed47f437ecd9b3d7c9",
+  "impacted_test_count": 19,
+  "impacted_tests": [
+    "modelmigration/v29/v368_test.go",
+    "models/auth/oauth2_test.go",
+    "modules/git/push_test.go",
+    "modules/git/repo_test.go",
+    "modules/packages/conan/conanfile_parser_test.go",
+    "routers/web/auth/oauth2_provider_test.go",
+    "services/pull/merge_queue_test.go",
+    "services/pull/merge_test.go",
+    "services/repository/files/temp_repo_test.go",
+    "tests/integration/actions_trigger_test.go",
+    "tests/integration/api_issue_test.go",
+    "tests/integration/api_packages_chef_test.go",
+    "tests/integration/api_packages_composer_test.go",
+    "tests/integration/api_packages_helm_test.go",
+    "tests/integration/api_packages_pub_test.go",
+    "tests/integration/api_packages_pypi_test.go",
+    "tests/integration/api_packages_rpm_test.go",
+    "tests/integration/api_packages_swift_test.go",
+    "tests/integration/api_packages_vagrant_test.go"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test; run the repository's full test suite.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/auth/oauth2.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/auth/oauth2_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/auth/oauth2_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/auth/oauth2_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/push_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/git/push_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/repo.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "modules/git/repo_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/chef/chef.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_chef_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/composer/composer.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_composer_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/conan/conan.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "modules/packages/conan/conanfile_parser_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/helm/helm.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_helm_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/pub/pub.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_pub_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/pypi/pypi.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_pypi_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/rpm/rpm.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_rpm_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/swift/swift.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_swift_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/packages/vagrant/vagrant.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_packages_vagrant_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/v1/org/team.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "modelmigration/v29/v368_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/api/v1/repo/issue.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/api_issue_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/web/auth/oauth2_provider.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "routers/web/auth/oauth2_provider_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/pull/merge.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "services/pull/merge_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/pull/merge_queue.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "services/pull/merge_queue_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/repository/branch.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/actions_trigger_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/repository/files/temp_repo.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "services/repository/files/temp_repo_test.go"
+    }
+  ],
+  "unresolved_file_count": 18,
+  "unresolved_files": [
+    "modules/web/middleware/cookie.go",
+    "routers/api/v1/org/org.go",
+    "routers/web/feed/convert.go",
+    "routers/web/repo/blame.go",
+    "routers/web/repo/branch.go",
+    "routers/web/repo/editor_util.go",
+    "routers/web/user/package.go",
+    "services/packages/cargo/index.go",
+    "services/repository/merge_upstream.go",
+    "services/wiki/wiki.go",
+    "tests/integration/admin_user_test.go",
+    "tests/integration/api_issue_test.go",
+    "tests/integration/api_org_test.go",
+    "tests/integration/api_team_test.go",
+    "tests/integration/feed_user_test.go",
+    "tests/integration/oauth_test.go",
+    "tests/integration/repo_test.go",
+    "tests/integration/signin_test.go"
+  ]
+}
