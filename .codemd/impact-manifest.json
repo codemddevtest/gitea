@@ -1,0 +1,421 @@
+{
+  "base_sha": "9cf23ed5696d6135289d5eed47f437ecd9b3d7c9",
+  "change_source": "compare",
+  "changed_component_count": 11,
+  "changed_components": [
+    ".github",
+    "[root]",
+    "assets",
+    "cmd",
+    "models",
+    "modules",
+    "options",
+    "routers",
+    "services",
+    "templates",
+    "tests"
+  ],
+  "changed_file_count": 118,
+  "changed_function_count": 58,
+  "changed_functions": [
+    "admin_auth_ldap.parseAuthSourceLdap",
+    "agit.ProcReceive",
+    "api.import",
+    "comment.CreatePushPullComment",
+    "comment.import",
+    "commit_count_cache.import",
+    "common.ParseManifestMetadata",
+    "conan.uploadFile",
+    "container.GetRepositoryList",
+    "container.PutManifest",
+    "convert.ToBranch",
+    "csv.import",
+    "diff.GetAffectedFiles",
+    "gitdiff.getDiffBasic",
+    "gitdiff.readGitDiffLineWithDiscard",
+    "goproxy.DownloadPackageFile",
+    "goproxy.EnumeratePackageVersions",
+    "goproxy.PackageVersionGoModContent",
+    "goproxy.PackageVersionMetadata",
+    "goproxy.import",
+    "guard.Guard",
+    "guard.import",
+    "highlight.func",
+    "hook_post_receive.hookPostReceiveRespondWithTrailer",
+    "issue.import",
+    "issue_dependency.import",
+    "manifest.processManifest",
+    "manifest.processOciImageIndex",
+    "markdown.func",
+    "maven.UploadPackageFile",
+    "maven.apiError",
+    "maven.extractPathParameters",
+    "maven.handlePackageFile",
+    "maven.illegalCharacters",
+    "notification.prepareUserNotificationsData",
+    "notifier.import",
+    "notify.import",
+    "orgmode.import",
+    "package.determineAccessMode",
+    "package.func",
+    "package.viewPackageContainerImage",
+    "protected_branch.IsUserOfficialReviewer",
+    "pull.AddTestPullRequestTask",
+    "pull.checkIfHeadContentChanged",
+    "pull.import",
+    "push.pushUpdateBranch",
+    "release.GetReleaseAttachments",
+    "render.func",
+    "repo.func",
+    "repo_commit.getCommitBranchStart",
+    "repo_commit.import",
+    "review.CreateReview",
+    "review.createCodeComment",
+    "search.GetImageTags",
+    "settings.import",
+    "team.import",
+    "util.ToInt64",
+    "wiki.import"
+  ],
+  "deploy_targets": [],
+  "head_sha": "fab4e500b9f56b928569a22847f72e62b1bd2c11",
+  "impacted_test_count": 11,
+  "impacted_tests": [
+    "cmd/admin_auth_ldap_test.go",
+    "cmd/admin_auth_oauth_test.go",
+    "cmd/admin_auth_smtp_test.go",
+    "cmd/admin_user_create_test.go",
+    "models/auth/twofactor_test.go",
+    "models/git/protected_branch_test.go",
+    "models/issues/assignees_test.go",
+    "models/issues/dependency_test.go",
+    "models/issues/pull_test.go",
+    "models/issues/review_test.go",
+    "models/renderhelper/repo_file_test.go"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test; run the repository's full test suite.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_ldap.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_auth_ldap_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_ldap_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_auth_ldap_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_oauth.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_auth_oauth_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_oauth_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_auth_oauth_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_smtp.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_auth_smtp_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_smtp_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_auth_smtp_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_user_create.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_user_create_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_user_create_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_user_create_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/auth/twofactor.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/auth/twofactor_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/auth/twofactor_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/auth/twofactor_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/git/protected_branch.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/git/protected_branch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/git/protected_branch_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/git/protected_branch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/assignees.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/assignees_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/dependency.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/dependency_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/dependency_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/issues/dependency_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/pull.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/pull_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/pull_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/issues/pull_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/review.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/issues/review_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/review_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/issues/review_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/renderhelper/repo_file_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/renderhelper/repo_file_test.go"
+    }
+  ],
+  "unresolved_file_count": 76,
+  "unresolved_files": [
+    "models/packages/container/search.go",
+    "models/repo/release.go",
+    "models/repo/repo.go",
+    "modules/actions/workflowpattern/workflow_pattern_test.go",
+    "modules/git/commit_count_cache.go",
+    "modules/git/commit_test.go",
+    "modules/git/diff.go",
+    "modules/git/diff_test.go",
+    "modules/git/object_id.go",
+    "modules/git/repo_commit.go",
+    "modules/glob/glob.go",
+    "modules/glob/glob_test.go",
+    "modules/highlight/highlight.go",
+    "modules/highlight/highlight_test.go",
+    "modules/markup/common/footnote.go",
+    "modules/markup/common/footnote_test.go",
+    "modules/markup/csv/csv.go",
+    "modules/markup/html_codepreview_test.go",
+    "modules/markup/markdown/markdown.go",
+    "modules/markup/orgmode/orgmode.go",
+    "modules/markup/render.go",
+    "modules/packages/container/metadata.go",
+    "modules/panicx/guard.go",
+    "modules/structs/org_team.go",
+    "modules/util/util.go",
+    "modules/util/util_test.go",
+    "routers/api/packages/api.go",
+    "routers/api/packages/conan/conan.go",
+    "routers/api/packages/container/container.go",
+    "routers/api/packages/container/manifest.go",
+    "routers/api/packages/goproxy/goproxy.go",
+    "routers/api/packages/helper/helper.go",
+    "routers/api/packages/maven/maven.go",
+    "routers/api/v1/org/team.go",
+    "routers/api/v1/repo/issue.go",
+    "routers/api/v1/repo/issue_dependency.go",
+    "routers/api/v1/repo/pull.go",
+    "routers/api/v1/repo/wiki.go",
+    "routers/api/v1/user/settings.go",
+    "routers/private/hook_post_receive.go",
+    "routers/web/user/notification.go",
+    "routers/web/user/package.go",
+    "services/agit/agit.go",
+    "services/context/package.go",
+    "services/context/package_test.go",
+    "services/context/repo.go",
+    "services/convert/convert.go",
+    "services/feed/notifier.go",
+    "services/feed/notifier_test.go",
+    "services/gitdiff/gitdiff.go",
+    "services/gitdiff/gitdiff_test.go",
+    "services/mirror/mirror_pull.go",
+    "services/mirror/notifier.go",
+    "services/notify/notify.go",
+    "services/notify/null.go",
+    "services/packages/container/common.go",
+    "services/pull/comment.go",
+    "services/pull/merge.go",
+    "services/pull/pull.go",
+    "services/pull/pull_test.go",
+    "services/pull/review.go",
+    "services/repository/push.go",
+    "services/user/block.go",
+    "services/user/block_test.go",
+    "tests/integration/api_packages_conan_test.go",
+    "tests/integration/api_packages_container_test.go",
+    "tests/integration/api_packages_goproxy_test.go",
+    "tests/integration/api_packages_maven_test.go",
+    "tests/integration/api_packages_terraform_test.go",
+    "tests/integration/api_packages_test.go",
+    "tests/integration/api_pull_review_test.go",
+    "tests/integration/api_pull_test.go",
+    "tests/integration/api_repo_teams_test.go",
+    "tests/integration/api_team_test.go",
+    "tests/integration/api_user_block_test.go",
+    "tests/integration/user_settings_test.go"
+  ]
+}
