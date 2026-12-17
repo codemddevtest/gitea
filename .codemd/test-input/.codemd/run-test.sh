@@ -26,12 +26,12 @@ if [ "$target" = "finalize" ]; then
   if [ ! -f "$root/.codemd/test-results/19.exit" ]; then echo "CODEMD_TIMEOUT 19"; echo "CODEMD_RESULT 19 124"; else code="$(cat "$root/.codemd/test-results/19.exit")"; fi
   exit "$status"
 fi
-codemd_base_paths=(Dockerfile Dockerfile.rootless cmd/hook.go custom/conf/app.example.ini models/auth/oauth2.go models/issues/comment_list.go models/issues/issue_search.go models/repo/repo_list.go models/user/email_address.go models/user/search.go modules/actions/path_filter.go modules/actions/scoped_workflows.go modules/actions/workflowpattern/workflow_pattern.go modules/actions/workflows.go modules/git/archive.go modules/git/attribute/batch.go modules/git/attribute/checker.go modules/git/catfile_batch.go modules/git/catfile_batch_command.go modules/git/catfile_batch_legacy.go modules/git/catfile_batch_reader.go modules/git/commit.go modules/git/commit2.go modules/git/commit_file.go modules/git/config.go modules/git/diff.go modules/git/git.go modules/git/gitcmd/command.go modules/git/hooks.go modules/git/languagestats/language_stats_get.go modules/git/merge_tree.go modules/git/pipeline/namerev.go modules/git/ref.go modules/git/remote_managed.go modules/git/repo.go modules/git/repo_branch.go modules/git/repo_commit.go modules/git/repo_index.go modules/git/repo_tag.go modules/git/submodule.go modules/git/tag.go modules/git/tree.go modules/glob/glob.go modules/lfs/content_store.go modules/lfs/endpoint.go modules/lfs/http_client.go modules/lfs/pointer_scanner.go modules/lfstransfer/backend/backend.go modules/lfstransfer/limit.go modules/lfstransfer/main.go modules/markup/common/common.go modules/markup/common/linkify.go modules/markup/html.go modules/markup/html_issue.go modules/markup/html_node.go modules/markup/internal/finalprocessor.go modules/markup/jupyter/jupyter.go modules/markup/markdown/markdown.go modules/markup/markdown/math/block_parser.go modules/markup/markdown/math/inline_parser.go modules/markup/render.go modules/migration/pullrequest.go modules/migration/uploader.go modules/packages/conda/metadata.go modules/packages/npm/creator.go modules/packages/nuget/metadata.go modules/repository/repo.go modules/setting/git.go modules/structs/hook.go modules/structs/repo.go modules/structs/repo_branch.go modules/templates/util_render.go routers/api/packages/conda/conda.go routers/api/packages/nuget/api_v2.go routers/api/v1/api.go routers/api/v1/org/hook.go routers/api/v1/org/org.go routers/api/v1/repo/commits.go routers/api/v1/repo/hook.go routers/api/v1/repo/issue.go routers/api/v1/repo/issue_dependency.go routers/api/v1/utils/hook.go routers/common/compare.go routers/common/markup.go routers/init.go routers/private/hook_pre_receive.go routers/private/hook_proc_receive.go routers/web/auth/auth.go routers/web/explore/user.go routers/web/repo/commit.go routers/web/repo/editor.go routers/web/repo/editor_error.go routers/web/repo/editor_util.go routers/web/repo/githttp.go routers/web/repo/issue_new.go routers/web/repo/issue_page_meta.go routers/web/repo/issue_view.go routers/web/repo/pull.go routers/web/repo/render.go routers/web/repo/setting/lfs.go routers/web/repo/view_file.go routers/web/repo/view_home.go routers/web/repo/view_readme.go routers/web/user/notification.go services/actions/notifier_helper.go services/agit/agit.go services/auth/source/oauth2/source_sync.go services/context/repo.go services/convert/pull.go services/doctor/dbconsistency.go services/forms/repo_form.go services/gitdiff/gitdiff.go services/githook/pre_receive.go services/githook/verification.go routers/private/hook_verification.go services/issue/template.go services/lfs/locks.go services/lfs/server.go services/mailer/mail_issue.go services/migrations/dump.go services/migrations/gitea_downloader.go services/migrations/gitea_uploader.go services/migrations/gitlab.go services/migrations/migrate.go services/migrations/onedev.go services/mirror/mirror_pull.go services/mirror/mirror_push.go services/org/org.go services/pull/merge.go services/pull/merge_ref.go services/pull/merge_tree.go services/pull/patch.go services/pull/pull.go services/pull/review.go services/repository/branch.go services/repository/create.go services/repository/files/cherry_pick.go services/repository/files/temp_repo.go services/repository/files/update.go services/repository/generate.go services/repository/gitgraph/graph.go services/user/email.go templates/repo/issue/branch_selector_field.tmpl templates/repo/issue/view_title.tmpl templates/swagger/v1-openapi3.generated.json templates/swagger/v1-swagger.generated.json web_src/js/modules/codeeditor/main.ts)
+codemd_base_paths=(models/organization/org.go modules/markup/html.go modules/markup/html_node.go modules/markup/internal/finalprocessor.go modules/markup/markdown/markdown.go modules/packages/cargo/parser.go routers/api/packages/container/blob.go routers/api/packages/container/container.go routers/api/v1/admin/org.go routers/api/v1/org/member.go routers/api/v1/repo/repo.go routers/common/markup.go routers/web/repo/setting/setting.go routers/web/repo/view_readme.go services/packages/cargo/index.go services/repository/setting.go services/webhook/general.go)
 codemd_base_run() {
   local index="$1" folder="$2" command="$3" out bcode p
-  if ! git -C "$root" cat-file -e fab4e500b9f56b928569a22847f72e62b1bd2c11^{commit} 2>/dev/null && ! git -C "$root" fetch --no-tags --quiet --depth=1 origin fab4e500b9f56b928569a22847f72e62b1bd2c11 >/dev/null 2>&1; then echo "CODEMD_BASE $index unavailable"; return 0; fi
+  if ! git -C "$root" cat-file -e 16dd9ee2a243503cec801788c0b041fddb0161d2^{commit} 2>/dev/null && ! git -C "$root" fetch --no-tags --quiet --depth=1 origin 16dd9ee2a243503cec801788c0b041fddb0161d2 >/dev/null 2>&1; then echo "CODEMD_BASE $index unavailable"; return 0; fi
   for p in "${codemd_base_paths[@]}"; do
-    ( cd "$root" && { git checkout --quiet fab4e500b9f56b928569a22847f72e62b1bd2c11 -- "$p" 2>/dev/null || rm -f -- "$p"; } )
+    ( cd "$root" && { git checkout --quiet 16dd9ee2a243503cec801788c0b041fddb0161d2 -- "$p" 2>/dev/null || rm -f -- "$p"; } )
   done
   echo "CODEMD_BASE_OUTPUT $index"
   out="$( cd "$root" && cd "$folder" && timeout 300 bash -c "$command" 2>&1 )"; bcode=$?
@@ -41,186 +41,235 @@ codemd_base_run() {
   done
   echo "CODEMD_BASE $index $bcode"
 }
+codemd_services() {
+  local test_file="$1" dir name port image options ready pattern n
+  [ -n "$test_file" ] && [ -f "$root/$test_file" ] && command -v docker >/dev/null 2>&1 || return 0
+  dir="$(dirname "$root/$test_file")"
+  local files=("$root/$test_file")
+  case "$test_file" in *.go) files+=("$dir"/*_test.go);; esac
+  [ -f "$dir/conftest.py" ] && files+=("$dir/conftest.py")
+  while IFS=$'\t' read -r name port image options ready pattern; do
+    grep -qEi -- "$pattern" "${files[@]}" 2>/dev/null || continue
+    (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && continue
+    [ "$options" = "-" ] && options=""
+    echo "CodeMD: starting $name ($image) on port $port: this test names it and the run had none"
+    docker run -d --name "codemd-$name" -p "$port:$port" $options "$image" >/dev/null 2>&1 || continue
+    grep -qE "[[:space:]]$name([[:space:]]|$)" /etc/hosts || echo "127.0.0.1 $name" | sudo tee -a /etc/hosts >/dev/null 2>&1
+    for n in $(seq 1 90); do docker exec "codemd-$name" $ready >/dev/null 2>&1 && break; sleep 1; done
+    echo "CODEMD_SERVICE $name"
+  done <<'CODEMD_SERVICES'
+redis	6379	redis:7	-	redis-cli ping	\bredis\b
+postgres	5432	postgres:16	-e POSTGRES_PASSWORD=postgres -e POSTGRES_USER=postgres -e POSTGRES_DB=test -e POSTGRES_HOST_AUTH_METHOD=trust	pg_isready -U postgres -h 127.0.0.1	postgres(ql)?://|:5432\b|psycopg|jackc/pgx|lib/pq\b|asyncpg|POSTGRES_(HOST|URL|DSN)
+mysql	3306	mysql:8	-e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=test	mysqladmin ping -h 127.0.0.1 --silent	mysql://|:3306\b|go-sql-driver/mysql|pymysql|MySQLdb|mysql2|MYSQL_(HOST|URL|DSN)
+mongo	27017	mongo:7	-	mongosh --quiet --eval 1	mongodb://|:27017\b|mongo-driver|pymongo|mongoose|motor_asyncio
+CODEMD_SERVICES
+}
 if [ "$target" = "all" ] || [ "$target" = "0" ]; then { echo '### CodeMD: changed-line coverage'; echo; echo 'Lines this change touched that the tests ran. The raw reports are in the **codemd-coverage-reports** zip under Artifacts, kept 90 days.'; echo; echo '| File | Changed lines run | Not run |'; echo '|---|---|---|'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"; fi
 if [ "$target" = "all" ] || [ "$target" = "0" ]; then
-code=0; ( cd . && eval 'go test -v ./cmd' ) || code=$?
+codemd_services models/organization/org_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/organization' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/0.exit"
 echo "CODEMD_RESULT 0 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./cmd' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 0 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 0 . 'go test -v ./cmd'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"0-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/0-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/organization/org.go 59 62 0 59,60,61,62 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/organization' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 0 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 0 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/organization'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "1" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/auth' ) || code=$?
+codemd_services modules/markup/html_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/1.exit"
 echo "CODEMD_RESULT 1 $code"
 ( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"1-go-codemd-go-cover.out ) || true
 ( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/1-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/auth/oauth2.go 700 716 1 700,701,703,708,712,713,714,715,716 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/auth' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 1 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 1 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/auth'; fi
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/html.go 167 381 1 167,283,322,340,355,381 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/html.go 381 381 1.f0 381 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 1 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 1 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "2" ]; then
-code=0; ( cd . && eval 'go test -v ./models/issues' ) || code=$?
+codemd_services modules/markup/html_internal_test.go
+code=0; ( cd . && eval 'go test -v ./modules/markup' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/2.exit"
 echo "CODEMD_RESULT 2 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./models/issues' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 2 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 2 . 'go test -v ./models/issues'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/markup' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 2 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 2 . 'go test -v ./modules/markup'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "3" ]; then
-code=0; ( cd . && eval 'go test -v ./models/issues' ) || code=$?
+codemd_services modules/markup/html_node_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/3.exit"
 echo "CODEMD_RESULT 3 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./models/issues' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 3 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 3 . 'go test -v ./models/issues'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"3-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/3-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/html_node.go 59 81 3 59,74,77,78,79,80,81 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/html_node.go 59 81 3.f0 59,74,77,78,79,80,81 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/html_node.go 78 80 3.f1 78,79,80 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 3 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 3 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/markup'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "4" ]; then
-code=0; ( cd . && eval 'go test -v ./models/perm/access' ) || code=$?
+codemd_services modules/markup/html_node_test.go
+code=0; ( cd . && eval 'go test -v ./modules/markup' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/4.exit"
 echo "CODEMD_RESULT 4 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./models/perm/access' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 4 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 4 . 'go test -v ./models/perm/access'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/markup' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 4 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 4 . 'go test -v ./modules/markup'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "5" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/repo' ) || code=$?
+codemd_services modules/markup/html_toc_test.go
+code=0; ( cd . && eval 'go test -v ./modules/markup' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/5.exit"
 echo "CODEMD_RESULT 5 $code"
-( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"5-go-codemd-go-cover.out ) || true
-( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/5-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/repo/repo_list.go 709 720 5 709,710,711,712,713,714,715,716,717,718,719,720 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/repo' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 5 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 5 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/repo'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/markup' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 5 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 5 . 'go test -v ./modules/markup'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "6" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/user' ) || code=$?
+codemd_services tests/fuzz/fuzz_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./tests/fuzz' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/6.exit"
 echo "CODEMD_RESULT 6 $code"
 ( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"6-go-codemd-go-cover.out ) || true
 ( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/6-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/user/email_address.go 104 366 6 104,105,106,107,108,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,327,328,329,330,332,335,336,337,338,339,349,350,351,352,353,354,355,356,357,358,359,360,361,362,363,364,365,366 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/user/email_address.go 230 234 6.f0 230,231,232,233,234 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/user' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 6 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 6 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/user'; fi
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/markdown/markdown.go 274 285 6 274,276,277,278,279,281,282,285 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/markdown/markdown.go 274 285 6.f0 274,276,277,278,279,281,282,285 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/markup/markdown/markdown.go 281 282 6.f1 281,282 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./tests/fuzz' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 6 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 6 . 'go test -v -coverprofile=.codemd-go-cover.out ./tests/fuzz'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "7" ]; then
-code=0; ( cd . && eval 'go test -v ./models/user' ) || code=$?
+codemd_services modules/packages/cargo/parser_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/packages/cargo' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/7.exit"
 echo "CODEMD_RESULT 7 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./models/user' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 7 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 7 . 'go test -v ./models/user'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"7-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/7-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/packages/cargo/parser.go 50 185 7 50,122,185 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/packages/cargo/parser.go 122 185 7.f0 122,185 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/packages/cargo' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 7 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 7 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/packages/cargo'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "8" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/user' ) || code=$?
+codemd_services routers/api/packages/container/container_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./routers/api/packages/container' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/8.exit"
 echo "CODEMD_RESULT 8 $code"
 ( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"8-go-codemd-go-cover.out ) || true
 ( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/8-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/user/search.go 69 148 8 69,70,73,146,147,148 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out models/user/search.go 146 148 8.f0 146,147,148 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/user' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 8 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 8 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/user'; fi
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/packages/container/container.go 544 548 8 544,545,546,547,548 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/packages/container/container.go 544 548 8.f0 544,545,546,547,548 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/packages/container/container.go 544 548 8.f1 544,545,546,547,548 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./routers/api/packages/container' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 8 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 8 . 'go test -v -coverprofile=.codemd-go-cover.out ./routers/api/packages/container'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "9" ]; then
-code=0; ( cd . && eval 'go test -v ./models/user' ) || code=$?
+codemd_services models/actions/run_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/actions' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/9.exit"
 echo "CODEMD_RESULT 9 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./models/user' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 9 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 9 . 'go test -v ./models/user'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"9-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/9-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/v1/admin/org.go 55 64 9 55,56,57,58,59,60,61,62,63,64 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/v1/admin/org.go 55 64 9.f0 55,56,57,58,59,60,61,62,63,64 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/actions' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 9 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 9 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/actions'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "10" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions' ) || code=$?
+codemd_services routers/api/v1/misc/markup_test.go
+code=0; ( cd . && eval 'go test -v ./routers/api/v1/misc' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/10.exit"
 echo "CODEMD_RESULT 10 $code"
-( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"10-go-codemd-go-cover.out ) || true
-( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/10-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/scoped_workflows.go 70 84 10 70,84 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/scoped_workflows.go 70 84 10.f0 70,84 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/scoped_workflows.go 84 84 10.f1 84 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflows.go 45 822 10.1 45,46,47,48,49,50,140,141,142,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,218,226,227,262,269,329,350,382,426,434,435,436,437,438,439,440,441,442,443,444,445,446,447,455,460,463,464,469,470,471,472,473,476,478,479,486,489,491,493,496,498,501,502,503,512,513,514,515,518,553,580,581,584,591,593,596,597,598,603,606,607,608,609,817,818,821,822 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflows.go 226 269 10.1.f0 226,227,262,269 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflows.go 269 269 10.1.f1 269 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflows.go 140 142 10.1.f2 140,141,142 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 10 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 10 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./routers/api/v1/misc' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 10 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 10 . 'go test -v ./routers/api/v1/misc'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "11" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions/workflowpattern' ) || code=$?
+codemd_services models/git/protected_branch_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/git' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/11.exit"
 echo "CODEMD_RESULT 11 $code"
 ( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"11-go-codemd-go-cover.out ) || true
 ( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/11-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflowpattern/workflow_pattern.go 8 100 11 8,14,15,16,17,27,28,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,58,62,63,64,65,66,67,68,69,70,71,75,78,83,84,85,87,91,95,96,97,98,99,100 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/actions/workflowpattern/workflow_pattern.go 27 28 11.f0 27,28 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions/workflowpattern' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 11 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 11 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/actions/workflowpattern'; fi
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/v1/repo/repo.go 960 962 11 960,961,962 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/api/v1/repo/repo.go 960 962 11.f0 960,961,962 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/git' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 11 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 11 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/git'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "12" ]; then
-code=0; ( cd . && eval 'go test -v ./modules/actions/workflowpattern' ) || code=$?
+codemd_services models/renderhelper/main_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./models/renderhelper' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/12.exit"
 echo "CODEMD_RESULT 12 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/actions/workflowpattern' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 12 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 12 . 'go test -v ./modules/actions/workflowpattern'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"12-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/12-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/common/markup.go 41 117 12 41,42,43,44,45,46,105,106,107,108,109,110,111,112,113,114,115,116,117 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out routers/common/markup.go 41 117 12.f0 41,42,43,44,45,46,105,106,107,108,109,110,111,112,113,114,115,116,117 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./models/renderhelper' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 12 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 12 . 'go test -v -coverprofile=.codemd-go-cover.out ./models/renderhelper'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "13" ]; then
-code=0; ( cd . && eval 'go test -v ./modules/actions' ) || code=$?
+codemd_services services/org/team_test.go
+code=0; ( cd . && eval 'go test -v ./services/org' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/13.exit"
 echo "CODEMD_RESULT 13 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/actions' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 13 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 13 . 'go test -v ./modules/actions'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./services/org' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 13 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 13 . 'go test -v ./services/org'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "14" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git' ) || code=$?
+codemd_services services/org/user_test.go
+code=0; ( cd . && eval 'go test -v ./services/org' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/14.exit"
 echo "CODEMD_RESULT 14 $code"
-( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"14-go-codemd-go-cover.out ) || true
-( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/14-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/archive.go 33 38 14 33,36,38 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/catfile_batch_reader.go 40 68 14.1 40,55,68 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/catfile_batch_reader.go 68 68 14.1.f0 68 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/merge_tree.go 17 17 14.2 17 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/merge_tree.go 17 17 14.2.f0 17 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 14 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 14 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./services/org' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 14 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 14 . 'go test -v ./services/org'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "15" ]; then
-code=0; ( cd . && eval 'go test -v ./modules/git' ) || code=$?
+codemd_services services/repository/contributors_graph_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./services/repository' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/15.exit"
 echo "CODEMD_RESULT 15 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/git' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 15 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 15 . 'go test -v ./modules/git'; fi
+( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"15-go-codemd-go-cover.out ) || true
+( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/15-cobertura.xml" ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out services/repository/setting.go 10 90 15 10,14,16,18,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out services/repository/setting.go 10 18 15.f0 10,14,16,18 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./services/repository' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 15 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 15 . 'go test -v -coverprofile=.codemd-go-cover.out ./services/repository'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "16" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute' ) || code=$?
+codemd_services services/webhook/general_test.go
+code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./services/webhook' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/16.exit"
 echo "CODEMD_RESULT 16 $code"
 ( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"16-go-codemd-go-cover.out ) || true
 ( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/16-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/attribute/batch.go 32 68 16 32,35,37,42,53,68 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 16 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 16 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute'; fi
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out services/webhook/general.go 167 242 16 167,168,169,240,241,242 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out services/webhook/general.go 167 169 16.f0 167,168,169 ) || true
+( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out services/webhook/general.go 240 242 16.f1 240,241,242 ) || true
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./services/webhook' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 16 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 16 . 'go test -v -coverprofile=.codemd-go-cover.out ./services/webhook'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "17" ]; then
-code=0; ( cd . && eval 'go test -v ./modules/git/attribute' ) || code=$?
+codemd_services services/webhook/general_test.go
+code=0; ( cd . && eval 'go test -v ./services/webhook' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/17.exit"
 echo "CODEMD_RESULT 17 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/git/attribute' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 17 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 17 . 'go test -v ./modules/git/attribute'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./services/webhook' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 17 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 17 . 'go test -v ./services/webhook'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "18" ]; then
-code=0; ( cd . && eval 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute' ) || code=$?
+codemd_services tests/integration/api_admin_org_test.go
+code=0; ( cd . && eval 'go test -v ./tests/integration' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/18.exit"
 echo "CODEMD_RESULT 18 $code"
-( cd . && [ -f .codemd-go-cover.out ] && cp .codemd-go-cover.out "$root/codemd-reports/"18-go-codemd-go-cover.out ) || true
-( cd . && eval '( command -v gocover-cobertura >/dev/null 2>&1 || go install github.com/boumenot/gocover-cobertura@latest ) && "$(go env GOPATH)/bin/gocover-cobertura" < .codemd-go-cover.out > .codemd-cobertura.xml' >/dev/null 2>&1 && [ -s .codemd-cobertura.xml ] && cp .codemd-cobertura.xml "$root/codemd-reports/18-cobertura.xml" ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/attribute/checker.go 17 48 18 17,24,36,47,48 ) || true
-( cd . && python3 "$root/.codemd/coverage_summary.py" go .codemd-go-cover.out modules/git/attribute/checker.go 47 48 18.f0 47,48 ) || true
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 18 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 18 . 'go test -v -coverprofile=.codemd-go-cover.out ./modules/git/attribute'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./tests/integration' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 18 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 18 . 'go test -v ./tests/integration'; fi
 fi
 if [ "$target" = "all" ] || [ "$target" = "19" ]; then
-code=0; ( cd . && eval 'go test -v ./modules/git/attribute' ) || code=$?
+codemd_services tests/integration/api_packages_cargo_test.go
+code=0; ( cd . && eval 'go test -v ./tests/integration' ) || code=$?
 echo "$code" > "$root/.codemd/test-results/19.exit"
 echo "CODEMD_RESULT 19 $code"
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./modules/git/attribute' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 19 $passes 2"; fi
-if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 19 . 'go test -v ./modules/git/attribute'; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ]; then passes=0; for n in 1 2; do ( cd . && timeout 300 bash -c 'go test -v ./tests/integration' ) >/dev/null 2>&1 && passes=$((passes+1)); done; echo "CODEMD_RERUN 19 $passes 2"; fi
+if [ "$code" -ne 0 ] && [ "$code" -ne 124 ] && [ "$code" -ne 125 ] && [ "$code" -ne 126 ] && [ "$code" -ne 127 ] && [ "${passes:-0}" -eq 0 ]; then codemd_base_run 19 . 'go test -v ./tests/integration'; fi
 fi
 exit "$status"
