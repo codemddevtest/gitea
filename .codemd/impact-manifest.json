@@ -1,0 +1,604 @@
+{
+  "base_sha": "fab4e500b9f56b928569a22847f72e62b1bd2c11",
+  "change_source": "compare",
+  "changed_component_count": 11,
+  "changed_components": [
+    ".github",
+    "[root]",
+    "cmd",
+    "custom",
+    "models",
+    "modules",
+    "routers",
+    "services",
+    "templates",
+    "tests",
+    "web_src"
+  ],
+  "changed_file_count": 243,
+  "changed_function_count": 103,
+  "changed_functions": [
+    "agit.ProcReceive",
+    "api.func",
+    "auth.Activate",
+    "auth.ActivatePost",
+    "auth.createUserInContext",
+    "auth.handleUserCreated",
+    "auth.rememberAuthRedirectLink",
+    "catfile_batch.NewBatch",
+    "catfile_batch_reader.func",
+    "checker.CheckAttributes",
+    "cherry_pick.CherryPick",
+    "commit.Graph",
+    "commit2.AllCommitsCount",
+    "commit2.CommitsCount",
+    "commits.GetAllCommits",
+    "common.InitLinkURLSchemes",
+    "compare.GetHeadOwnerAndRepo",
+    "conda.EnumeratePackages",
+    "config.import",
+    "create.CreateRepositoryDirectly",
+    "creator.parseUploadPackage",
+    "diff.getRepoRawDiffForFileCmd",
+    "editor_error.editorHandleFileOperationError",
+    "editor_util.getParentTreeFields",
+    "email_address.IsEmailUsed",
+    "finalprocessor.int64",
+    "generate.processGiteaTemplateFile",
+    "git.loadGitVersionFeatures",
+    "gitdiff.GetDiffForRender",
+    "githttp.GetInfoRefs",
+    "githttp.dummyInfoRefs",
+    "glob.initGlobCompiler",
+    "graph.import",
+    "hook.GetDelivery",
+    "hook.GetHookDelivery",
+    "hook.ListDeliveries",
+    "hook.ListHookDeliveries",
+    "hook.import",
+    "hook_pre_receive.import",
+    "hook_proc_receive.import",
+    "hooks.import",
+    "html.func",
+    "html.int64",
+    "html_issue.import",
+    "html_node.processNodeHeadingAndID",
+    "html_node.visitNodeImg",
+    "html_node.visitNodePictureSource",
+    "issue.EditIssue",
+    "issue_new.NewIssue",
+    "issue_view.ViewIssue",
+    "jupyter.import",
+    "language_stats_get.import",
+    "lfs.LFSLocks",
+    "locks.import",
+    "main.newProcessor",
+    "markup.import",
+    "merge.clearUnmergedIntent",
+    "merge.doMergeAndPush",
+    "merge_tree.import",
+    "metadata.ParsePackageMetaData",
+    "metadata.parsePackageTar",
+    "mirror_pull.runSync",
+    "mirror_push.cancel",
+    "notification.NotificationSubscriptions",
+    "notifier_helper.func",
+    "notifier_helper.ifNeedApprovalWith",
+    "org.GetAll",
+    "org.ListMyOrgs",
+    "org.ListUserOrgs",
+    "patch.AttemptThreeWayMerge",
+    "pre_receive.checkForcePush",
+    "pre_receive.checkProtectedFiles",
+    "pre_receive.generateGitEnv",
+    "pull.ToAPIPullRequests",
+    "pull.UpdatePullRequestTarget",
+    "pull.ViewPullCommits",
+    "render.import",
+    "render.pipes",
+    "repo.PrepareCommitFormOptions",
+    "repo.cancel",
+    "repo.repoAssignmentPrepareTemplateData",
+    "repo_commit.IsStringValidObjectID",
+    "review.CreateCodeComment",
+    "review.SubmitReview",
+    "scoped_workflows.MatchScopedWorkflows",
+    "scoped_workflows.detectWorkflowMatch",
+    "search.SearchUsers",
+    "server.BatchHandler",
+    "server.DownloadHandler",
+    "server.UploadHandler",
+    "server.VerifyHandler",
+    "submodule.GetTemplateSubmoduleCommits",
+    "update.ChangeRepoFiles",
+    "user.import",
+    "view_file.prepareFileViewLfsAttrs",
+    "view_home.prepareClonePanel",
+    "view_home.prepareRepoViewContent",
+    "view_readme.import",
+    "web_src.js.modules.codeeditor.main.buildLanguageDescriptions",
+    "workflow_pattern.CompilePatterns",
+    "workflows.DetectWorkflows",
+    "workflows.detectWorkflowMatch",
+    "workflows.readWorkflowEvents"
+  ],
+  "deploy_targets": [],
+  "head_sha": "16dd9ee2a243503cec801788c0b041fddb0161d2",
+  "impacted_test_count": 13,
+  "impacted_tests": [
+    "cmd/hook_test.go",
+    "models/auth/oauth2_test.go",
+    "models/issues/comment_test.go",
+    "models/issues/issue_test.go",
+    "models/perm/access/repo_permission_test.go",
+    "models/repo/repo_list_test.go",
+    "models/user/email_address_test.go",
+    "models/user/user_test.go",
+    "modules/actions/workflowpattern/workflow_pattern_test.go",
+    "modules/actions/workflows_test.go",
+    "modules/git/archive_test.go",
+    "modules/git/attribute/batch_test.go",
+    "modules/git/attribute/checker_test.go"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test; run the repository's full test suite.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/hook.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/hook_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/auth/oauth2.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/auth/oauth2_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/comment_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/issues/comment_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/issue_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/issues/issue_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/perm/access/repo_permission_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/perm/access/repo_permission_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/repo/repo_list.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/repo/repo_list_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/user/email_address.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/user/email_address_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/user/email_address_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/user/email_address_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/user/search.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/user/user_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/user/user_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/user/user_test.go"
+    },
+    {
+      "changed_file_count": 2,
+      "changed_files": [
+        "modules/actions/scoped_workflows.go",
+        "modules/actions/workflows.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "modules/actions/workflows_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/actions/workflowpattern/workflow_pattern.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "modules/actions/workflowpattern/workflow_pattern_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/actions/workflowpattern/workflow_pattern_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/actions/workflowpattern/workflow_pattern_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/actions/workflows_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/actions/workflows_test.go"
+    },
+    {
+      "changed_file_count": 3,
+      "changed_files": [
+        "modules/git/archive.go",
+        "modules/git/catfile_batch_reader.go",
+        "modules/git/merge_tree.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention",
+        "name_scan"
+      ],
+      "test_file": "modules/git/archive_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/archive_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/git/archive_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/attribute/batch.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "modules/git/attribute/batch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/attribute/batch_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/git/attribute/batch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/attribute/checker.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "modules/git/attribute/checker_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modules/git/attribute/checker_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modules/git/attribute/checker_test.go"
+    }
+  ],
+  "unresolved_file_count": 208,
+  "unresolved_files": [
+    "models/issues/comment_list.go",
+    "models/issues/issue_search.go",
+    "modules/actions/path_filter.go",
+    "modules/git/blame_test.go",
+    "modules/git/catfile_batch.go",
+    "modules/git/catfile_batch_command.go",
+    "modules/git/catfile_batch_test.go",
+    "modules/git/commit.go",
+    "modules/git/commit2.go",
+    "modules/git/commit2_test.go",
+    "modules/git/commit_file.go",
+    "modules/git/commit_file_test.go",
+    "modules/git/commit_sha256_test.go",
+    "modules/git/commit_test.go",
+    "modules/git/config.go",
+    "modules/git/diff.go",
+    "modules/git/git.go",
+    "modules/git/gitcmd/command.go",
+    "modules/git/hooks.go",
+    "modules/git/languagestats/language_stats_get.go",
+    "modules/git/languagestats/language_stats_test.go",
+    "modules/git/merge_tree_test.go",
+    "modules/git/pipeline/namerev.go",
+    "modules/git/ref.go",
+    "modules/git/ref_test.go",
+    "modules/git/remote_managed.go",
+    "modules/git/repo.go",
+    "modules/git/repo_branch.go",
+    "modules/git/repo_branch_test.go",
+    "modules/git/repo_commit.go",
+    "modules/git/repo_commit_test.go",
+    "modules/git/repo_index.go",
+    "modules/git/repo_tag.go",
+    "modules/git/repo_tag_test.go",
+    "modules/git/submodule.go",
+    "modules/git/submodule_test.go",
+    "modules/git/tag.go",
+    "modules/git/tree.go",
+    "modules/glob/glob.go",
+    "modules/glob/glob_test.go",
+    "modules/lfs/content_store.go",
+    "modules/lfs/content_store_test.go",
+    "modules/lfs/endpoint.go",
+    "modules/lfs/http_client.go",
+    "modules/lfs/http_client_test.go",
+    "modules/lfs/pointer_scanner.go",
+    "modules/lfs/pointer_scanner_test.go",
+    "modules/lfstransfer/backend/backend.go",
+    "modules/lfstransfer/limit.go",
+    "modules/lfstransfer/limit_test.go",
+    "modules/lfstransfer/main.go",
+    "modules/markup/common/common.go",
+    "modules/markup/common/linkify.go",
+    "modules/markup/html.go",
+    "modules/markup/html_internal_test.go",
+    "modules/markup/html_issue.go",
+    "modules/markup/html_node.go",
+    "modules/markup/html_node_test.go",
+    "modules/markup/internal/finalprocessor.go",
+    "modules/markup/jupyter/jupyter.go",
+    "modules/markup/jupyter/jupyter_test.go",
+    "modules/markup/markdown/markdown.go",
+    "modules/markup/markdown/markdown_math_test.go",
+    "modules/markup/markdown/math/block_parser.go",
+    "modules/markup/markdown/math/inline_parser.go",
+    "modules/markup/mdstripper/mdstripper_test.go",
+    "modules/markup/render.go",
+    "modules/markup/render_test.go",
+    "modules/migration/pullrequest.go",
+    "modules/migration/uploader.go",
+    "modules/packages/conda/metadata.go",
+    "modules/packages/conda/metadata_test.go",
+    "modules/packages/npm/creator.go",
+    "modules/packages/npm/creator_test.go",
+    "modules/packages/nuget/metadata.go",
+    "modules/packages/nuget/metadata_test.go",
+    "modules/repository/repo.go",
+    "modules/setting/git.go",
+    "modules/structs/hook.go",
+    "modules/structs/repo.go",
+    "modules/structs/repo_branch.go",
+    "modules/templates/util_render.go",
+    "modules/templates/util_render_test.go",
+    "routers/api/packages/conda/conda.go",
+    "routers/api/packages/nuget/api_v2.go",
+    "routers/api/packages/nuget/api_v2_test.go",
+    "routers/api/v1/api.go",
+    "routers/api/v1/misc/markup_test.go",
+    "routers/api/v1/org/hook.go",
+    "routers/api/v1/org/org.go",
+    "routers/api/v1/repo/commits.go",
+    "routers/api/v1/repo/hook.go",
+    "routers/api/v1/repo/issue.go",
+    "routers/api/v1/repo/issue_dependency.go",
+    "routers/api/v1/utils/hook.go",
+    "routers/common/compare.go",
+    "routers/common/markup.go",
+    "routers/init.go",
+    "routers/private/hook_pre_receive.go",
+    "routers/private/hook_proc_receive.go",
+    "routers/private/hook_proc_receive_test.go",
+    "routers/web/auth/auth.go",
+    "routers/web/explore/user.go",
+    "routers/web/repo/commit.go",
+    "routers/web/repo/commit_test.go",
+    "routers/web/repo/editor.go",
+    "routers/web/repo/editor_error.go",
+    "routers/web/repo/editor_test.go",
+    "routers/web/repo/editor_util.go",
+    "routers/web/repo/githttp.go",
+    "routers/web/repo/issue_new.go",
+    "routers/web/repo/issue_page_meta.go",
+    "routers/web/repo/issue_test.go",
+    "routers/web/repo/issue_view.go",
+    "routers/web/repo/pull.go",
+    "routers/web/repo/render.go",
+    "routers/web/repo/setting/lfs.go",
+    "routers/web/repo/view_file.go",
+    "routers/web/repo/view_home.go",
+    "routers/web/repo/view_readme.go",
+    "routers/web/user/notification.go",
+    "routers/web/user/notification_test.go",
+    "services/actions/notifier_helper.go",
+    "services/actions/notifier_helper_test.go",
+    "services/agit/agit.go",
+    "services/agit/agit_test.go",
+    "services/auth/source/oauth2/source_sync.go",
+    "services/auth/source/oauth2/source_sync_test.go",
+    "services/context/repo.go",
+    "services/context/repo_test.go",
+    "services/convert/pull.go",
+    "services/convert/pull_test.go",
+    "services/doctor/dbconsistency.go",
+    "services/forms/repo_form.go",
+    "services/gitdiff/gitdiff.go",
+    "services/gitdiff/gitdiff_test.go",
+    "services/githook/main_test.go",
+    "services/githook/pre_receive.go",
+    "services/githook/pre_receive_test.go",
+    "services/githook/verification.go",
+    "services/githook/verification_test.go",
+    "services/issue/template.go",
+    "services/lfs/locks.go",
+    "services/lfs/server.go",
+    "services/lfs/server_test.go",
+    "services/mailer/mail_issue.go",
+    "services/migrations/dump.go",
+    "services/migrations/gitea_downloader.go",
+    "services/migrations/gitea_uploader.go",
+    "services/migrations/gitea_uploader_test.go",
+    "services/migrations/gitlab.go",
+    "services/migrations/gitlab_test.go",
+    "services/migrations/migrate.go",
+    "services/migrations/migrate_test.go",
+    "services/migrations/onedev.go",
+    "services/mirror/mirror_pull.go",
+    "services/mirror/mirror_pull_test.go",
+    "services/mirror/mirror_push.go",
+    "services/org/org.go",
+    "services/org/org_test.go",
+    "services/pull/merge.go",
+    "services/pull/merge_ref.go",
+    "services/pull/merge_tree.go",
+    "services/pull/merge_tree_test.go",
+    "services/pull/patch.go",
+    "services/pull/pull.go",
+    "services/pull/pull_test.go",
+    "services/pull/review.go",
+    "services/pull/review_test.go",
+    "services/repository/branch.go",
+    "services/repository/create.go",
+    "services/repository/files/cherry_pick.go",
+    "services/repository/files/patch_test.go",
+    "services/repository/files/temp_repo.go",
+    "services/repository/files/temp_repo_test.go",
+    "services/repository/files/update.go",
+    "services/repository/generate.go",
+    "services/repository/generate_test.go",
+    "services/repository/gitgraph/graph.go",
+    "services/repository/gitgraph/graph_test.go",
+    "services/user/email.go",
+    "services/user/email_test.go",
+    "tests/integration/actions_job_token_test.go",
+    "tests/integration/api_branch_test.go",
+    "tests/integration/api_issue_dependency_test.go",
+    "tests/integration/api_org_test.go",
+    "tests/integration/api_packages_conda_test.go",
+    "tests/integration/api_pull_test.go",
+    "tests/integration/api_repo_compare_test.go",
+    "tests/integration/api_repo_edit_test.go",
+    "tests/integration/api_repo_git_commits_test.go",
+    "tests/integration/api_repo_hook_test.go",
+    "tests/integration/api_repo_lfs_locks_test.go",
+    "tests/integration/api_repo_lfs_test.go",
+    "tests/integration/compare_test.go",
+    "tests/integration/deploy_token_test.go",
+    "tests/integration/editor_test.go",
+    "tests/integration/git_helper_for_declarative_test.go",
+    "tests/integration/git_lfs_ssh_test.go",
+    "tests/integration/issue_test.go",
+    "tests/integration/lfs_local_endpoint_test.go",
+    "tests/integration/migrate_test.go",
+    "tests/integration/mirror_pull_test.go",
+    "tests/integration/repo_test.go",
+    "tests/integration/repofiles_change_test.go",
+    "tests/integration/signup_test.go",
+    "web_src/js/modules/codeeditor/main.test.ts",
+    "web_src/js/modules/codeeditor/main.ts"
+  ]
+}
