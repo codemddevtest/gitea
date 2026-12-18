@@ -1,0 +1,199 @@
+# Written by CodeMD (codemd.dev) on a short-lived codemd-run tag to run tests.
+name: CodeMD test run
+run-name: CodeMD test run 774cbc3473984f30888648df340e8218
+'on':
+  push:
+    tags:
+    - codemd-run-*
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        ref: ${{ github.sha }}
+        path: .codemd-job
+        persist-credentials: false
+      id: codemd_setup_0
+      continue-on-error: true
+    - name: 'CodeMD: stage test inputs'
+      working-directory: ${{ github.workspace }}
+      run: cp -R -- ".codemd-job/.codemd/test-input" "$RUNNER_TEMP/codemd-test-input"
+      id: codemd_setup_1
+      continue-on-error: true
+    - uses: actions/checkout@v5
+      with:
+        ref: 959e2ca57f4803d99f89569b901edaed7f027616
+      id: codemd_setup_2
+      continue-on-error: true
+    - name: 'CodeMD: install test inputs'
+      working-directory: ${{ github.workspace }}
+      run: cp -R --remove-destination -- "$RUNNER_TEMP/codemd-test-input/." "$GITHUB_WORKSPACE/"
+      id: codemd_setup_3
+      continue-on-error: true
+    - uses: pnpm/action-setup@v5
+      id: codemd_setup_4
+      continue-on-error: true
+    - uses: actions/setup-node@v5
+      with:
+        package-manager-cache: false
+        node-version: 26
+      id: ci_setup_1
+      continue-on-error: true
+    - uses: actions/setup-node@v5
+      with:
+        node-version: '>= 22.18.0'
+        package-manager-cache: false
+      name: CodeMD setup (repository's javascript setup failed)
+      if: ${{ steps.ci_setup_1.outcome == 'failure' }}
+      id: codemd_setup_6
+      continue-on-error: true
+    - name: 'CodeMD: CI step: avail=$(df --output=avail -BG / | tr -dc ''0-9'')'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: |
+        avail=$(df --output=avail -BG / | tr -dc '0-9')
+        if [ "$avail" -ge 50 ]; then
+          echo "skipping cleanup, ${avail}G free"
+          exit 0
+        fi
+        echo "free space before cleanup:"
+        df -h /
+        for dir in /usr/local/lib/android /usr/local/.ghcup /opt/ghc /usr/share/dotnet; do
+          sudo rm -rf "$dir" &
+        done
+        wait
+        echo "free space after cleanup:"
+        df -h /
+    - name: 'CodeMD: CI step: make deps-frontend'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: make deps-frontend
+    - name: 'CodeMD: CI step: make frontend'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: make frontend
+    - name: 'CodeMD: CI step: make deps-backend'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: make deps-backend
+    - name: 'CodeMD: CI step: make backend'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      env:
+        TAGS: bindata
+      run: make backend
+    - name: 'CodeMD: CI step: make playwright'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: make playwright
+    - name: 'CodeMD: CI step: make checks-frontend'
+      continue-on-error: true
+      timeout-minutes: 8
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      run: make checks-frontend
+    - name: 'CodeMD: install dependencies'
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      env:
+        TEST_CWDS: '["."]'
+      run: |
+        install() {
+          if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then corepack enable && yarn install
+          elif [ -f package-lock.json ]; then npm ci
+          else npm install; fi
+        }
+        if [ -f package.json ] && [ ! -d node_modules ]; then install; fi
+        filters=()
+        while IFS= read -r -d "" folder; do
+          [ -f "$folder/package.json" ] || continue
+          if [ "$folder" != "." ] && [ ! -d "$folder/node_modules" ]; then (cd -- "$folder" && install); fi
+          filters+=(--filter "{./$folder}^...")
+        done < <(node -e 'for (const folder of JSON.parse(process.env.TEST_CWDS)) process.stdout.write(folder + "\0")')
+        if [ -f pnpm-workspace.yaml ] && [ "${#filters[@]}" -gt 0 ]; then
+          corepack enable >/dev/null 2>&1 || true
+          pnpm "${filters[@]}" run --no-bail --if-present build || echo "Building workspace dependencies failed; running the tests anyway."
+        elif [ -f package.json ] && grep -q '"workspaces"' package.json; then
+          node - <<'CODEMD_BUILD_DEPS' || echo "Building workspace dependencies failed; running the tests anyway."
+        const fs = require("fs"), path = require("path"), { execSync } = require("child_process");
+        const root = fs.realpathSync("."), seen = new Set();
+        const read = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, "package.json"), "utf8")); } catch { return null; } };
+        const pick = (v) => typeof v === "string" ? v : (v && typeof v === "object" ? pick(v.import ?? v.require ?? v.default ?? v.node ?? Object.values(v)[0]) : null);
+        const entryMissing = (dir, pkg) => {
+          const files = [pkg.main, pkg.module, pick(pkg.exports && typeof pkg.exports === "object" && "." in pkg.exports ? pkg.exports["."] : pkg.exports)];
+          return files.some((file) => typeof file === "string" && !file.includes("*") && !fs.existsSync(path.join(dir, file)));
+        };
+        const linked = (folder, name) => {
+          for (const base of [folder, root]) { try { return fs.realpathSync(path.join(base, "node_modules", name)); } catch {} }
+          return null;
+        };
+        const build = (folder) => {
+          const pkg = read(folder);
+          if (!pkg) return;
+          for (const name of Object.keys({ ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies })) {
+            const dir = linked(folder, name);
+            if (!dir || !dir.startsWith(root + path.sep) || dir.split(path.sep).includes("node_modules") || seen.has(dir)) continue;
+            seen.add(dir);
+            build(dir);
+            const dep = read(dir);
+            if (dep && dep.scripts && dep.scripts.build && entryMissing(dir, dep)) {
+              console.log("CodeMD: building workspace package " + name + " (its entry file isn't built yet)");
+              try { execSync("npm run build", { cwd: dir, stdio: "inherit" }); } catch { console.log("CodeMD: building " + name + " failed"); }
+            }
+          }
+        };
+        for (const folder of JSON.parse(process.env.TEST_CWDS)) build(path.resolve(folder));
+        CODEMD_BUILD_DEPS
+        fi
+      id: codemd_setup_14
+      continue-on-error: true
+    - name: 'CodeMD test 1/2: tests/e2e/events.test.ts'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 0
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure' || steps.codemd_setup_3.outcome == 'failure' || steps.codemd_setup_4.outcome == 'failure' || steps.codemd_setup_6.outcome == 'failure' || steps.codemd_setup_14.outcome == 'failure') }}
+    - name: 'CodeMD test 2/2: web_src/js/modules/worker.test.ts'
+      working-directory: ${{ github.workspace }}
+      run: bash .codemd/run-test.sh 1
+      timeout-minutes: 10
+      continue-on-error: true
+      if: ${{ !(steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure' || steps.codemd_setup_3.outcome == 'failure' || steps.codemd_setup_4.outcome == 'failure' || steps.codemd_setup_6.outcome == 'failure' || steps.codemd_setup_14.outcome == 'failure') }}
+    - name: 'CodeMD: determine test result'
+      if: always()
+      working-directory: ${{ github.workspace }}
+      run: |-
+        if [ "$CODEMD_SETUP_FAILED" = true ]; then
+          echo "CODEMD_SETUP_FAILED"
+          echo "::warning::Test setup did not complete. No tests ran."
+        else
+          bash .codemd/run-test.sh finalize
+        fi
+        echo "See the CodeMD Impacted Tests check on the source commit for the test results." >> "$GITHUB_STEP_SUMMARY"
+      env:
+        CODEMD_SETUP_FAILED: ${{ steps.codemd_setup_0.outcome == 'failure' || steps.codemd_setup_1.outcome == 'failure' || steps.codemd_setup_2.outcome == 'failure' || steps.codemd_setup_3.outcome == 'failure' || steps.codemd_setup_4.outcome == 'failure' || steps.codemd_setup_6.outcome == 'failure' || steps.codemd_setup_14.outcome == 'failure' }}
+    - name: 'CodeMD: keep coverage reports'
+      if: always()
+      uses: actions/upload-artifact@v6
+      with:
+        name: codemd-coverage-reports
+        path: codemd-reports
+        if-no-files-found: ignore
+        retention-days: 90

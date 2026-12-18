@@ -1,0 +1,141 @@
+{
+  "base_sha": "da51aab5ed3301c3ec5d50551dde01f5b8d91a2b",
+  "change_source": "compare",
+  "changed_component_count": 7,
+  "changed_components": [
+    "custom",
+    "options",
+    "routers",
+    "services",
+    "templates",
+    "tests",
+    "web_src"
+  ],
+  "changed_file_count": 19,
+  "changed_function_count": 14,
+  "changed_functions": [
+    "pull.PublishPullHead",
+    "pull.checkIfHeadContentChanged",
+    "pull.pullHeadSubscription",
+    "pull.viewPullFiles",
+    "web_src.js.features.repo-diff.initDiffRefresh",
+    "web_src.js.features.repo-diff.initRepoDiffView",
+    "web_src.js.modules.worker.subscribeUserEvent",
+    "web_src.js.user-events.sharedworker.WsSource.connect",
+    "web_src.js.user-events.sharedworker.WsSource.sendSubscription",
+    "web_src.js.user-events.sharedworker.WsSource.subscribe",
+    "web_src.js.user-events.sharedworker.WsSource.subscriptions",
+    "web_src.js.user-events.sharedworker.WsSource.topic",
+    "websocket.Subscription",
+    "websocket.import"
+  ],
+  "deploy_targets": [],
+  "head_sha": "959e2ca57f4803d99f89569b901edaed7f027616",
+  "impacted_test_count": 5,
+  "impacted_tests": [
+    "routers/web/repo/actions/actions_test.go",
+    "services/pull/pull_test.go",
+    "tests/e2e/events.test.ts",
+    "tests/integration/websocket_test.go",
+    "web_src/js/modules/worker.test.ts"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test; run the repository's full test suite.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/web/repo/actions/actions.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "routers/web/repo/actions/actions_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/web/repo/actions/actions_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "routers/web/repo/actions/actions_test.go"
+    },
+    {
+      "changed_file_count": 2,
+      "changed_files": [
+        "routers/web/websocket/websocket.go",
+        "services/websocket/websocket.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "tests/integration/websocket_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/pull/pull.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "services/pull/pull_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/e2e/events.test.ts"
+      ],
+      "changed_files_truncated": false,
+      "language": "javascript",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/e2e/events.test.ts"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/integration/websocket_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/integration/websocket_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "web_src/js/modules/worker.ts"
+      ],
+      "changed_files_truncated": false,
+      "language": "javascript",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "web_src/js/modules/worker.test.ts"
+    }
+  ],
+  "unresolved_file_count": 5,
+  "unresolved_files": [
+    "routers/web/repo/pull.go",
+    "services/websocket/pull.go",
+    "web_src/js/features/repo-diff.ts",
+    "web_src/js/types.ts",
+    "web_src/js/user-events.sharedworker.ts"
+  ]
+}
