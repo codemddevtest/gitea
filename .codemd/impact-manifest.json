@@ -1,0 +1,546 @@
+{
+  "base_sha": "c74f35064b542c66a00075114f9e70a67fb8e9a9",
+  "change_source": "compare",
+  "changed_component_count": 13,
+  "changed_components": [
+    ".github",
+    "cmd",
+    "custom",
+    "docs",
+    "modelmigration",
+    "models",
+    "modules",
+    "options",
+    "routers",
+    "services",
+    "templates",
+    "tests",
+    "web_src"
+  ],
+  "changed_file_count": 212,
+  "changed_function_count": 101,
+  "changed_functions": [
+    "actions.List",
+    "actions.loadRunListWorkflows",
+    "actions.parseWorkflows",
+    "actions.prepareWorkflowTemplate",
+    "admin_auth_oauth.parseOAuth2Config",
+    "api.func",
+    "automerge.populateRecentAutoMergeItems",
+    "branch.EditBranchProtection",
+    "branch.GetBranchDivergingInfo",
+    "branch.deleteBranchInternal",
+    "check.MergesThroughQueue",
+    "cherry_pick.CherryPick",
+    "comment.CreatePushPullComment",
+    "comment.import",
+    "comment.updateCommentInfos",
+    "commit.Graph",
+    "commit_status.GetPullRequestCommitStatusState",
+    "compare.ExcerptBlob",
+    "compare.import",
+    "compare.setCsvCompareContext",
+    "context_tests.LoadGitRepo",
+    "contributors_graph.GetContributorStats",
+    "git.ResolveRefCommit",
+    "gitrepo.OpenRepositoryFromContext",
+    "header.FindOwnerProfileReadme",
+    "helper.isValidDefaultSubCommand",
+    "internal_repo.import",
+    "keys.import",
+    "lock.ParseLockInfo",
+    "managed_ssh_key.ManagedSSHEnv",
+    "managed_ssh_key.RegenerateManagedSSHKey",
+    "managed_ssh_key.func",
+    "managed_ssh_key.import",
+    "merge.import",
+    "merge_prepare.ResolveHeadCommitID",
+    "merge_queue.GetQueuedPullIDs",
+    "merge_queue.ToMergeGroupPayload",
+    "migrate.import",
+    "migrations.loadMigrationsFrom",
+    "mirror.CreatePushMirror",
+    "mirror_pull.checkRecoverableSyncError",
+    "mirror_push.CreatePushMirror",
+    "mirror_push.addPushMirrorRemote",
+    "notification_list.CreateOrUpdateIssueNotifications",
+    "patch.gitPatchPrepare",
+    "protected_branch.import",
+    "pull.GetCodeOwnerRules",
+    "pull.GetSquashMergeCommitMessages",
+    "pull.MergePullRequest",
+    "pull.ToAPIPullRequests",
+    "pull.ViewPullFilesForSingleCommit",
+    "pull.getMatchingCodeOwnerRules",
+    "pull.getViewPullHeadBranchCommitID",
+    "pull.import",
+    "pull_list.FindMergeQueueMerges",
+    "pull_merge_queue.AddPullRequestToMergeQueue",
+    "pull_merge_queue.MergeQueue",
+    "pull_merge_queue.import",
+    "pull_review.CreatePullReview",
+    "release.GetLatestRelease",
+    "release.Releases",
+    "remote.ParseRemoteAddr",
+    "remote.import",
+    "renderhelper_issueicontitle.import",
+    "repo.Create",
+    "repo.Delete",
+    "repo.Edit",
+    "repo.OpenRepository",
+    "repo.PrepareCommitFormOptions",
+    "repo.repoAssignmentPrepareGitRepo",
+    "repo.repoAssignmentPrepareTemplateData",
+    "repo_activity.GetActivityStats",
+    "repository.updateRepository",
+    "review.CreateCodeComment",
+    "rubygems.DeletePackage",
+    "service.import",
+    "setting.handleSettingsPostMirror",
+    "setting.import",
+    "setting_managed_ssh_key.import",
+    "ssh_keypair.CreateSSHKeypair",
+    "ssh_keypair.GetSSHKeypairByOwner",
+    "suggestion.import",
+    "terraform.LockState",
+    "terraform.UnlockState",
+    "transfer.import",
+    "transfer.transferOwnership",
+    "update.ChangeRepoFiles",
+    "url.ParseGitURL",
+    "url.RemoveURLCredentials",
+    "url.SanitizeURL",
+    "view_home.handleRepoEmptyOrBroken",
+    "view_home.prepareClonePanel",
+    "web.func",
+    "web_src.js.features.issue.getIssueColorClass",
+    "web_src.js.features.issue.getIssueIcon",
+    "web_src.js.features.repo-issue-pull.PullMergeBox.refresh",
+    "web_src.js.features.repo-migration.initRepoMigration",
+    "web_src.js.features.repo-migration.isSSHURL",
+    "web_src.js.features.repo-migration.updateSSHFields",
+    "wiki.DeleteWikiPage",
+    "wiki.findWikiRepoCommit"
+  ],
+  "deploy_targets": [],
+  "head_sha": "53b9cabfad113f4dc29fa3e96a086c9b5287a5c0",
+  "impacted_test_count": 16,
+  "impacted_tests": [
+    "cmd/admin_auth_oauth_test.go",
+    "cmd/admin_user_create_test.go",
+    "cmd/main_test.go",
+    "modelmigration/migrations_test.go",
+    "modelmigration/v29/v384_test.go",
+    "models/activities/notification_test.go",
+    "models/activities/repo_activity_test.go",
+    "models/git/protected_branch_test.go",
+    "models/issues/comment_test.go",
+    "models/issues/issue_list_test.go",
+    "models/issues/pull_list_test.go",
+    "models/issues/pull_test.go",
+    "models/repo/pushmirror_test.go",
+    "models/repo/repo_test.go",
+    "models/repo/repo_unit_test.go",
+    "services/release/release_test.go"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_oauth.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_auth_oauth_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_auth_oauth_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_auth_oauth_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_user_create.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "cmd/admin_user_create_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/admin_user_create_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "cmd/admin_user_create_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "cmd/helper.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "cmd/main_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modelmigration/migrations.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "modelmigration/migrations_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modelmigration/v29/v384.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "modelmigration/v29/v384_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "modelmigration/v29/v384_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "modelmigration/v29/v384_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/activities/notification_list.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/activities/notification_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/activities/repo_activity.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/activities/repo_activity_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/git/protected_branch.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/git/protected_branch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/git/protected_branch_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "models/git/protected_branch_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/comment.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/comment_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/issue_list.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/issue_list_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/pull.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/pull_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/issues/pull_list.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/issues/pull_list_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/repo/pushmirror.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/repo/pushmirror_test.go"
+    },
+    {
+      "changed_file_count": 2,
+      "changed_files": [
+        "models/repo/release.go",
+        "services/release/release.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention",
+        "name_scan"
+      ],
+      "test_file": "services/release/release_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/repo/repo.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/repo/repo_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "models/repo/repo_unit.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention"
+      ],
+      "test_file": "models/repo/repo_unit_test.go"
+    }
+  ],
+  "unresolved_file_count": 149,
+  "unresolved_files": [
+    "modelmigration/v29/v383.go",
+    "modelmigration/v29/v385.go",
+    "models/audit/action.go",
+    "models/pull/merge_queue.go",
+    "models/renderhelper/commit_checker.go",
+    "models/repo/mirror.go",
+    "models/user/setting_options.go",
+    "models/user/ssh_keypair.go",
+    "models/user/ssh_keypair_test.go",
+    "modules/egress/policy/policy.go",
+    "modules/git/gitcmd/command_test.go",
+    "modules/git/gitrepo.go",
+    "modules/git/grep_test.go",
+    "modules/git/remote.go",
+    "modules/git/remote_test.go",
+    "modules/git/repo.go",
+    "modules/git/repo_test.go",
+    "modules/git/url/url.go",
+    "modules/git/url/url_test.go",
+    "modules/indexer/code/indexer.go",
+    "modules/lfs/endpoint.go",
+    "modules/migration/null_downloader.go",
+    "modules/migration/options.go",
+    "modules/packages/terraform/lock.go",
+    "modules/private/request.go",
+    "modules/repository/repo.go",
+    "modules/reqctx/datastore.go",
+    "modules/setting/migrations.go",
+    "modules/structs/issue.go",
+    "modules/structs/user_key.go",
+    "modules/templates/util_misc.go",
+    "modules/util/url.go",
+    "routers/api/packages/rubygems/rubygems.go",
+    "routers/api/packages/terraform/terraform.go",
+    "routers/api/v1/api.go",
+    "routers/api/v1/repo/branch.go",
+    "routers/api/v1/repo/compare.go",
+    "routers/api/v1/repo/migrate.go",
+    "routers/api/v1/repo/mirror.go",
+    "routers/api/v1/repo/pull.go",
+    "routers/api/v1/repo/pull_merge_queue.go",
+    "routers/api/v1/repo/pull_review.go",
+    "routers/api/v1/repo/repo.go",
+    "routers/api/v1/repo/transfer.go",
+    "routers/api/v1/shared/managed_ssh_key.go",
+    "routers/api/v1/swagger/key.go",
+    "routers/api/v1/utils/git.go",
+    "routers/api/v1/utils/hook.go",
+    "routers/api/v1/utils/hook_test.go",
+    "routers/private/hook_proc_receive_test.go",
+    "routers/private/internal_repo.go",
+    "routers/web/org/setting_managed_ssh_key.go",
+    "routers/web/repo/actions/actions.go",
+    "routers/web/repo/actions/actions_test.go",
+    "routers/web/repo/blame_test.go",
+    "routers/web/repo/commit.go",
+    "routers/web/repo/compare.go",
+    "routers/web/repo/issue_list.go",
+    "routers/web/repo/issue_test.go",
+    "routers/web/repo/migrate.go",
+    "routers/web/repo/pull.go",
+    "routers/web/repo/pull_merge_form.go",
+    "routers/web/repo/pull_merge_queue.go",
+    "routers/web/repo/pull_review_test.go",
+    "routers/web/repo/release.go",
+    "routers/web/repo/release_test.go",
+    "routers/web/repo/setting/protected_branch.go",
+    "routers/web/repo/setting/setting.go",
+    "routers/web/repo/setting/settings_test.go",
+    "routers/web/repo/view_home.go",
+    "routers/web/repo/wiki.go",
+    "routers/web/shared/user/header.go",
+    "routers/web/user/setting/keys.go",
+    "routers/web/web.go",
+    "services/audit/scoped.go",
+    "services/automerge/automerge.go",
+    "services/automerge/automerge_test.go",
+    "services/context/api.go",
+    "services/context/base_form.go",
+    "services/context/repo.go",
+    "services/contexttest/context_tests.go",
+    "services/convert/convert.go",
+    "services/convert/issue.go",
+    "services/convert/merge_queue.go",
+    "services/convert/pull.go",
+    "services/forms/repo_form.go",
+    "services/gitproxy/server.go",
+    "services/gitproxy/server_test.go",
+    "services/issue/comments.go",
+    "services/issue/pull.go",
+    "services/issue/suggestion.go",
+    "services/markup/renderhelper_issueicontitle.go",
+    "services/mergequeue/mergequeue.go",
+    "services/mergequeue/mergequeue_test.go",
+    "services/mergequeue/service.go",
+    "services/migrations/dump.go",
+    "services/migrations/gitea_uploader.go",
+    "services/migrations/gitea_uploader_test.go",
+    "services/migrations/migrate.go",
+    "services/migrations/migrate_test.go",
+    "services/mirror/mirror_pull.go",
+    "services/mirror/mirror_push.go",
+    "services/org/org.go",
+    "services/pull/check.go",
+    "services/pull/check_test.go",
+    "services/pull/comment.go",
+    "services/pull/commit_status.go",
+    "services/pull/merge.go",
+    "services/pull/merge_prepare.go",
+    "services/pull/patch.go",
+    "services/pull/pull.go",
+    "services/pull/review.go",
+    "services/release/release_test.go",
+    "services/repository/archiver/archiver_test.go",
+    "services/repository/branch.go",
+    "services/repository/commitstatus/commitstatus.go",
+    "services/repository/contributors_graph.go",
+    "services/repository/files/cherry_pick.go",
+    "services/repository/files/diff_test.go",
+    "services/repository/files/patch.go",
+    "services/repository/files/tree_test.go",
+    "services/repository/files/update.go",
+    "services/repository/managed_ssh_key.go",
+    "services/repository/managed_ssh_key_test.go",
+    "services/repository/managed_ssh_key_unix.go",
+    "services/repository/managed_ssh_key_windows.go",
+    "services/repository/migrate.go",
+    "services/repository/repository.go",
+    "services/repository/setting.go",
+    "services/repository/transfer.go",
+    "services/repository/transfer_test.go",
+    "services/wiki/wiki.go",
+    "tests/integration/actions_list_filter_test.go",
+    "tests/integration/api_packages_rubygems_test.go",
+    "tests/integration/api_packages_terraform_test.go",
+    "tests/integration/api_packages_test.go",
+    "tests/integration/api_pull_test.go",
+    "tests/integration/api_releases_test.go",
+    "tests/integration/api_repo_edit_test.go",
+    "tests/integration/mirror_pull_test.go",
+    "tests/integration/pull_merge_queue_test.go",
+    "tests/integration/pull_merge_test.go",
+    "tests/integration/repo_migrate_test.go",
+    "tests/integration/repofiles_change_test.go",
+    "web_src/js/features/issue.ts",
+    "web_src/js/features/repo-issue-pull.ts",
+    "web_src/js/features/repo-migration.ts",
+    "web_src/js/svg.ts",
+    "web_src/js/types.ts"
+  ]
+}
