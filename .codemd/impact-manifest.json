@@ -1,0 +1,162 @@
+{
+  "base_sha": "06c6be68f5b0e26c60cab76b676418ce924f7d1a",
+  "change_source": "compare",
+  "changed_component_count": 6,
+  "changed_components": [
+    "modelmigration",
+    "modules",
+    "routers",
+    "services",
+    "templates",
+    "tests"
+  ],
+  "changed_file_count": 22,
+  "changed_function_count": 13,
+  "changed_functions": [
+    "action.import",
+    "protected_branch.SettingsProtectedBranchPost",
+    "release.CreateRelease",
+    "secrets.PerformSecretsPost",
+    "secrets.SecretCreate",
+    "secrets.SecretUpdate",
+    "secrets.import",
+    "secrets.saveSecret",
+    "testenv.PrepareIntegrationTestConfig",
+    "testenv.SetupGiteaTestEnv",
+    "variables.CreateVariable",
+    "variables.UpdateVariableNameData",
+    "web.func"
+  ],
+  "deploy_targets": [],
+  "head_sha": "b45fa97e9d0989ca0c2dce35f92b58283359b6dd",
+  "impacted_test_count": 8,
+  "impacted_tests": [
+    "cmd/cmdtest/cmd_test.go",
+    "models/secret/secret_test.go",
+    "routers/web/auth/oauth2_provider_test.go",
+    "routers/web/repo/setting/settings_test.go",
+    "services/release/release_test.go",
+    "tests/integration/actions_secrets_test.go",
+    "tests/integration/migration-test/migration_test.go",
+    "tests/test_utils.go"
+  ],
+  "lists_truncated": false,
+  "reason": "Some changed source files have no confirmed impacted test.",
+  "requires_full_suite": true,
+  "schema_version": 1,
+  "test_selection": [
+    {
+      "changed_file_count": 3,
+      "changed_files": [
+        "routers/api/v1/org/action.go",
+        "routers/api/v1/repo/action.go",
+        "routers/api/v1/user/action.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "cmd/cmdtest/cmd_test.go"
+    },
+    {
+      "changed_file_count": 2,
+      "changed_files": [
+        "routers/api/v1/repo/release.go",
+        "services/release/release.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "file_convention",
+        "name_scan"
+      ],
+      "test_file": "services/release/release_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/web/repo/setting/protected_branch.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "routers/web/repo/setting/settings_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "routers/web/web.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "routers/web/auth/oauth2_provider_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "services/secrets/secrets.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "name_scan"
+      ],
+      "test_file": "models/secret/secret_test.go"
+    },
+    {
+      "changed_file_count": 5,
+      "changed_files": [
+        "tests/integration/actions_secrets_test.go",
+        "tests/integration/api_actions_variables_test.go",
+        "tests/integration/api_releases_test.go",
+        "tests/integration/editor_test.go",
+        "tests/integration/git_general_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/integration/actions_secrets_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/integration/migration-test/migration_test.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/integration/migration-test/migration_test.go"
+    },
+    {
+      "changed_file_count": 1,
+      "changed_files": [
+        "tests/test_utils.go"
+      ],
+      "changed_files_truncated": false,
+      "language": "go",
+      "selected_by": [
+        "changed_test"
+      ],
+      "test_file": "tests/test_utils.go"
+    }
+  ],
+  "unresolved_file_count": 6,
+  "unresolved_files": [
+    "modelmigration/migrationtest/tests.go",
+    "modules/setting/testenv.go",
+    "routers/api/v1/shared/action.go",
+    "routers/web/shared/actions/secrets.go",
+    "routers/web/shared/secrets/secrets.go",
+    "services/actions/variables.go"
+  ]
+}
